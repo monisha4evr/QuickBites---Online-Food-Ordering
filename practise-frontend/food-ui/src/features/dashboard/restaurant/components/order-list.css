@@ -1,0 +1,255 @@
+/* =========================
+   ORDERS PAGE SCOPE FIX
+   ========================= */
+
+.restaurant-orders-page {
+}
+
+/* =========================
+   ORDERS LIST STYLES
+   ========================= */
+
+.restaurant-orders-page .orders-list-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.restaurant-orders-page .order-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+.restaurant-orders-page .order-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.restaurant-orders-page .order-card-header h3 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  color: #0f172a;
+}
+
+.restaurant-orders-page .order-card-header p {
+  margin: 6px 0;
+  color: #475569;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.restaurant-orders-page .order-status-block {
+  flex-shrink: 0;
+}
+
+/* =========================
+   STATUS BADGE
+   ========================= */
+
+.restaurant-orders-page .status-badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.restaurant-orders-page .placed-status {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.restaurant-orders-page .confirmed-status {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.restaurant-orders-page .preparing-status {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.restaurant-orders-page .ready-status {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.restaurant-orders-page .delivery-status {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.restaurant-orders-page .delivered-status {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.restaurant-orders-page .cancelled-status {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.restaurant-orders-page .partner-assigned-status {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.restaurant-orders-page .picked-up-status {
+  background: #fae8ff;
+  color: #a21caf;
+}
+
+/* =========================
+   BODY GRID
+   ========================= */
+
+.restaurant-orders-page .order-card-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.restaurant-orders-page .order-items-box,
+.restaurant-orders-page .order-summary-box {
+  background: #f8fafc;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.restaurant-orders-page .order-items-box h4,
+.restaurant-orders-page .order-summary-box h4 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: #0f172a;
+}
+
+/* =========================
+   TABLE
+   ========================= */
+
+.restaurant-orders-page .order-items-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.restaurant-orders-page .order-items-box th,
+.restaurant-orders-page .order-items-box td {
+  text-align: left;
+  padding: 12px 10px;
+  font-size: 14px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.restaurant-orders-page .order-items-box th {
+  background: #f1f5f9;
+  color: #334155;
+  font-weight: 700;
+}
+
+.restaurant-orders-page .order-items-box td {
+  color: #475569;
+}
+
+/* =========================
+   SUMMARY
+   ========================= */
+
+.restaurant-orders-page .order-summary-box p {
+  margin: 10px 0;
+  font-size: 14px;
+  color: #475569;
+}
+
+/* =========================
+   STATUS UPDATE
+   ========================= */
+
+.restaurant-orders-page .order-status-update-box {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.restaurant-orders-page .order-status-update-box select {
+  min-width: 180px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.restaurant-orders-page .order-status-update-box button {
+  min-width: 140px;
+}
+
+/* =========================
+   FILTER BAR
+   ========================= */
+
+.restaurant-orders-page .orders-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+  padding: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.restaurant-orders-page .filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.restaurant-orders-page .filter-group input,
+.restaurant-orders-page .filter-group select {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+/* =========================
+   SCROLL FIX
+   ========================= */
+
+.restaurant-orders-page .orders-list-wrapper {
+  overflow-y: auto;
+  max-height: calc(100vh - 250px);
+  padding-right: 6px;
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 992px) {
+  .restaurant-orders-page .order-card-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .restaurant-orders-page .orders-filter-bar {
+    grid-template-columns: 1fr;
+  }
+}

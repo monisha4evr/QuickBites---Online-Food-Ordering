@@ -1,0 +1,354 @@
+python -m venv env
+env\Scripts\activate 
+pip install Django==4.2
+pip install djangorestframework
+pip install mysqlclient
+pip install python-dotenv
+pip install djangorestframework-simplejwt
+pip install django-cors-headers
+pip freeze > requirements.txt
+
+Django-admin startproject project
+cd project
+python manage.py startapp users
+
+created .env file (main project folder)
+SECRET_KEY=django-secret-key(setting la iruka key)
+DEBUG=True
+
+DB_NAME=hungryhub
+DB_USER=root
+DB_PASSWORD=moni@123
+DB_HOST=localhost
+DB_PORT=3306
+
+settings.pymysql
+----------------
+middleware
+'corsheaders.middleware.CorsMiddleware',
+
+Database added
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.getenv("DB_NAME"),
+        'USER': os.getenv("DB_USER"),
+        'PASSWORD': os.getenv("DB_PASSWORD"),
+        'HOST': os.getenv("DB_HOST"),
+        'PORT': os.getenv("DB_PORT"),
+    }
+
+SECRET_KEY = os.getenv("SECRET_KEY")
+
+
+INSTALLED_APPS = [
+    'users',
+    'rest_framework',
+    'corsheaders',
+    'rest_framework_simplejwt'
+]
+
+STATIC_URL = 'static/'
+STATIC_ROOT=BASE_DIR / 'static'
+
+MEDIA_URL='/media/'
+MEDIA_ROOT=BASE_DIR / 'media'
+
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:5500","http://localhost:5173"
+]
+
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+}
+
+from datetime import timedelta
+SIMPLE_JWT={
+    "ACCESS_TOKEN_LIFETIME":timedelta(minutes=60)
+}
+
+
+create custom user model
+-----------------------------
+1. create model (refer users/model.py)
+2. settings.py
+    AUTH_USER_MODEL = 'users.User'
+3. users/admin.py
+
+from .models import User
+admin.site.register(User)
+
+python manage.py makemigrations
+python manage.py migrate
+
+project/urls.py
+
+from users import views
+from django.conf import settings
+from django.conf.urls.static import static
+
+path('',include("users.urls")),
+
+if settings.DEBUG:
+    urlpatterns +=static(
+        settings.MEDIA_URL,
+        document_root=settings.MEDIA_ROOT
+    )
+users/urls.py
+sign_in,sign_up
+
+views.py
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework.decorators import api_view
+sign_in() sign_up()
+
+serializers.py
+from rest_framework import serializers
+
+sign_in
+views==>
+from django.contrib.auth import authenticate
+from rest_framework_simplejwt.tokens import RefreshToken
+
+step 2:
+profile
+Address 
+
+# to check authentication Globally
+#REST_FRAMEWORK = {
+#    'DEFAULT_PERMISSION_CLASSES': [
+#        'rest_framework.permissions.IsAuthenticated',
+#    ]
+#}
+
+models:
+urls: address -> add edit list delete
+
+views
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+
+address,add,update,delete:
+
+add serializers unique address need to add contraints
+
+Pending: Role Based User
+class IsAdminUser(BasePermission):
+    def has_permission(self, request, view):
+        return request.user.role == 'admin'
+
+
+create restaurant app
+---------------------
+add,update,delete,list
+category=> add,update,delete,list
+menu=> add,update,delete,list
+
+cart=> add,update,delete
+cart_item=>add,update,delete
+from django.db.models import F, Sum 
+
+order=> checkout DONE
+
+payment:
+pip install razorpay
+add razorpay key in env 
+update that in settings
+
+RAZORPAY_KEY_ID = "your_key"
+RAZORPAY_KEY_SECRET = "your_secret"
+
+Checkout → Order created
+↓
+Create Razorpay order
+↓
+Frontend payment
+↓
+Verify payment
+↓
+Update order
+
+
+-------------------
+UI PART 
+✔️ Pages to build first:
+Home Page
+Login Page
+Register Page
+Restaurant List Page
+
+👉 Backend connect panna later easy aagum.
+
+
+npm create vite@latest projectname
+ok to proceed y 
+select react
+Javascript
+no experimental
+yes(okay) system do it automatically
+
+clear App.css , index.css,App.jsx
+
+npm install tailwindcss @tailwindcss/vite
+1️⃣ Update vite.config.js (replace full code)
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+})
+
+2️⃣ Update index.css
+👉 Full ah clear pannitu idha podu:
+@import "tailwindcss";
+
+3️⃣ Check main.jsx
+Make sure this line iruku:
+import './index.css'
+
+4️⃣ Test Tailwind (App.jsx)
+function App() {
+  return (
+    <div>
+      <h1 className="text-4xl text-red-500 font-bold">
+        Tailwind Working Machi 🔥
+      </h1>
+    </div>
+  );
+}
+
+export default App;
+
+We’ll build:
+
+1. Navbar
+2. Hero Section
+3. Food Cards Section
+4. Best Food Section
+5. Cities Section
+6. Footer
+
+npm install react-router-dom
+npm install axios react-hook-form framer-motion
+npm install framer-motion
+
+
+One-line final structure
+customer → self register + login
+admin → createsuperuser + login
+restaurant → approve flow create + login
+
+
+1. Dashboard summary API
+/api/v1/admin/dashboard/summary/
+/api/v1/admin/partner-requests/recent/
+/api/v1/admin/partner-requests/recent/
+
+Now do this order:
+
+sidebar section switching
+partner requests full UI
+approve/reject API connect
+restaurants list
+customers list
+
+Current status
+
+🔥 UI DONE
+🔥 Sidebar DONE
+🔥 Section switch DONE
+🔥 Modal DONE
+
+👉 Next = Backend integration
+
+Pending list la add panniten mentally:
+Restaurant active/inactive toggle
+Restaurant details modal
+Restaurant search/filter
+
+👉 “Customer should be able to: Browse → Add to cart → Order → Track”
+placed → confirmed → preparing → out_for_delivery → delivered
+
+restaurant list -> restaurant details -> menu -> cart -> checkout -> order -> my orders
+
+Menu item:
+Fried Rice
+Tossed fresh with veggies and spices
+Shawarma
+Wrapped with rich flavors and sauces
+Masala Dosa
+Classic South Indian favorite
+Crispy Burger
+Juicy, crunchy, and perfectly stacked
+Cheese Pizza
+Loaded with cheese and fresh toppings
+
+
+
+athu elam done. overall pending list. 
+1. profile page , 
+2. address page =>  address la default kodutha athu default ta checkout page la vara mari. or change address option 
+3. search filter ... ithula must ta voice panrapa aduvea type panra option venum. windows property fine. 
+ 
+
+restaurant and admin side la order  tab inum complete panla
+1. chart venum 
+admin ku endha  restaurant la athigam sale aguthu pie chart
+restaurant la => highest selling dish .
+
+homepage konjam top menu nu oru link vachi irukom la athula click option ila athu change pananum UI konjam improve pananum
+
+
+ethu first panalam? 
+
+So first finish:
+
+restaurant order list
+status update flow
+admin order monitoring
+
+2. Charts
+3. Address page + default address logic
+4. Profile page
+5. Search + filter + voice typing (browser speech recognition use pannalaam.)
+6. Homepage “Top Menu” click + UI improvement
+
+Exact order I recommend
+Phase 1
+
+Restaurant/Admin Orders complete
+
+restaurant order tab
+admin order tab
+status updates
+basic order actions
+Phase 2
+
+Charts
+
+admin highest sale restaurant pie chart
+restaurant highest selling dish chart
+Phase 3
+
+Address page
+
+CRUD
+default address
+checkout default load
+change address option
+Phase 4
+
+Profile page
+Search / Filter / Voice search
+Homepage polish + top menu click

@@ -1,0 +1,288 @@
+User
+ ↓
+Browse Restaurants
+ ↓
+View Menu
+ ↓
+Add to Cart
+ ↓
+Checkout (Address + Payment)
+ ↓
+Order Created
+ ↓
+Track Order 🚴
+
+🎯 Final Output (What you will have)
+
+👉 Fully working app:
+
+✔ Auth system
+✔ Restaurant browsing
+✔ Cart system
+✔ Order system
+✔ Payment integration
+✔ Real-time tracking
+
+
+1️⃣ Auth Module (DONE ✅)
+2️⃣ Address Module (Current 🔥) (DONE ✅)
+📍 🍽️ 3️⃣ Restaurant Module
+
+Features:
+
+✔ List restaurants
+✔ Restaurant details
+✔ Search/filter
+DB:
+Restaurant
+- name
+- rating
+- location
+
+🍕 4️⃣ Menu Module
+
+Features:
+
+✔ Categories (Pizza, Burger)
+✔ Items (Veg Pizza, Chicken Burger)
+
+DB:
+
+Category
+Category means:
+
+Veg / Non-Veg 🍗🥗
+Starters / Main Course 🍛
+South Indian / Chinese 🍜
+Biryani / Pizza
+
+MenuItem
+
+🛒 5️⃣ Cart Module
+
+Features:
+
+✔ Add item
+✔ Update quantity
+✔ Remove item
+✔ View cart
+
+Flow:
+
+User selects food → goes to cart
+📦 6️⃣ Order Module (Core 💥)
+
+Features:
+
+✔ Create order
+✔ Order history
+✔ Order details
+✔ Cancel order
+
+DB:
+
+Order
+OrderItems
+OrderStatusHistory
+💳 7️⃣ Payment Module
+
+Features:
+
+✔ Online payment
+✔ Payment verification
+
+Integration:
+
+👉 Razorpay
+
+🎟️ 8️⃣ Coupon Module
+
+Features:
+
+✔ Apply coupon
+✔ Discount calculation
+
+🚴 9️⃣ Delivery Tracking
+
+Features:
+
+✔ Order status updates
+✔ Delivery location
+
+⚡ 🔟 Advanced (Senior Level 🔥)
+🧠 Redis
+
+👉 Cache:
+
+Restaurant list
+Menu
+🧵 Celery
+
+👉 Background tasks:
+
+Send email
+Cancel unpaid orders
+📡 WebSocket
+
+👉 Real-time:
+
+Order tracking
+Status updates
+
+
+
+
+```bash
+pip install django==4.2
+pip install djangorestframework
+pip install mysqlclient
+pip install python-dotenv
+pip install djangorestframework-simplejwt
+```
+
+### Use for:
+
+* Django setup
+* MySQL connection
+* API creation
+* JWT login/register
+
+👉 **Idhu pothum Week 1-ku** 💯
+
+---
+
+# ⚡ Phase 2 — After Basic APIs Ready
+
+(When restaurant + cart mudichidum)
+
+```bash
+pip install django-filter
+pip install drf-spectacular
+```
+
+### Use for:
+
+* Filtering (`?rating=4`)
+* Swagger API docs
+
+---
+
+# ⚡ Phase 3 — Advanced (Week 3)
+
+👉 App working apram install pannu
+
+```bash
+pip install redis django-redis
+pip install celery django-celery-results
+```
+
+### Use for:
+
+* Redis cache
+* Background jobs (email, auto cancel)
+
+---
+
+# ⚡ Phase 4 — Real-time (Optional but powerful)
+
+```bash
+pip install channels channels-redis
+```
+
+### Use for:
+
+* WebSocket (live order tracking)
+
+---
+
+# 💳 Payment
+
+```bash
+pip install razorpay
+```
+
+👉 Only when payment stage varum
+
+---
+
+# 📍 Distance Calculation
+
+```bash
+pip install geopy
+```
+
+👉 Delivery fee calculate panna
+
+---
+
+# 🧪 Optional (Dev tools)
+
+```bash
+pip install django-debug-toolbar
+pip install black
+```
+
+---
+
+# 🎯 Final Simple Plan
+
+👉 Don’t install everything at once ❌
+
+Follow this:
+
+```text
+Step 1 → Django + DRF + MySQL + JWT
+Step 2 → Build APIs
+Step 3 → Add filter + swagger
+Step 4 → Add Redis + Celery
+Step 5 → Add WebSocket
+
+
+
+```
+
+
+pending:
+1. cart
+2. order
+3. payment
+4. delivery
+
+👉 FINAL LEVEL:
+
+Checkout API
+Order creation
+Payment flow
+
+💥 That completes full backend system
+
+Order.objects.select_related('user', 'restaurant').prefetch_related('items__menu_item')
+
+Cart
+ ↓
+Validate
+ ↓
+Create Order
+ ↓
+Copy Items
+ ↓
+Clear Cart
+ ↓
+Return Order
+
+
+delivery panrapa COD ku cash collect pananum.
+
+
+👉 We’ll start clean:
+
+🔹 Day 1 UI
+Login/Register
+Restaurant list
+Menu list
+🔹 Day 2
+Cart UI
+Add/Remove items
+🔹 Day 3
+Checkout page
+Order summary

@@ -1,0 +1,48 @@
+.partner-cta-section {
+  padding: 64px 0 80px;
+}
+
+.partner-cta {
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  border-radius: 28px;
+  padding: 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.partner-cta h2 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 10px;
+}
+
+.partner-cta p {
+  max-width: 620px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.partner-btn {
+  border: none;
+  background: #fff;
+  color: #ea580c;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 180px;
+  transition: 0.2s ease;
+}
+
+.partner-btn:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .partner-cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

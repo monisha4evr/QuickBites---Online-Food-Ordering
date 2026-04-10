@@ -1,0 +1,55 @@
+.section-heading {
+  margin-bottom: 24px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+.highlights-section {
+  padding: 28px 0 64px;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.highlight-card {
+  background: #fff;
+  border: 1px solid #f1f5f9;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+}
+
+.highlight-card h3 {
+  font-size: 1.15rem;
+  color: #1f2937;
+  margin-bottom: 8px;
+}
+
+.highlight-card p {
+  color: #6b7280;
+  line-height: 1.7;
+}
+
+@media (max-width: 992px) {
+  .highlights-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .highlights-grid {
+    grid-template-columns: 1fr;
+  }
+}

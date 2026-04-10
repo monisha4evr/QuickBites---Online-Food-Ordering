@@ -1,0 +1,27 @@
+.cities-section {
+  padding: 64px 0;
+  background: #fffaf5;
+}
+
+.cities-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.city-chip {
+  border: 1px solid #fed7aa;
+  background: #ffffff;
+  color: #ea580c;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.city-chip:hover {
+  background: #fff7ed;
+  transform: translateY(-2px);
+}

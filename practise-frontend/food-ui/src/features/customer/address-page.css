@@ -1,0 +1,152 @@
+.address-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  padding: 30px 0;
+}
+
+.address-header {
+  margin-bottom: 20px;
+}
+
+.address-header h1 {
+  font-size: 32px;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+.address-header p {
+  color: #64748b;
+}
+
+.address-layout {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.address-form-card,
+.address-list-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+}
+
+.address-form-card h2,
+.address-list-card h2 {
+  font-size: 22px;
+  margin-bottom: 18px;
+  color: #0f172a;
+}
+
+.address-alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.address-alert.success {
+  background: #ecfdf5;
+  color: #166534;
+}
+
+.address-alert.error {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.address-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 18px;
+  font-size: 14px;
+  color: #334155;
+}
+
+.address-form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.address-save-btn,
+.address-cancel-btn,
+.address-card-actions button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.address-save-btn {
+  background: #f97316;
+  color: #fff;
+}
+
+.address-cancel-btn {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.address-cards {
+  display: grid;
+  gap: 14px;
+}
+
+.single-address-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+}
+
+.default-card {
+  border-color: #f97316;
+  background: #fff7ed;
+}
+
+.address-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.address-card-top h3 {
+  font-size: 18px;
+  color: #0f172a;
+}
+
+.default-badge {
+  background: #f97316;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.address-card-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.address-card-actions button {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.address-card-actions .delete-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 900px) {
+  .address-layout {
+    grid-template-columns: 1fr;
+  }
+}

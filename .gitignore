@@ -1,0 +1,61 @@
+# ==========================================
+# ROOT LEVEL IGNORE (Fullstack Project)
+# ==========================================
+
+# ----------------------
+# Python / Django
+# ----------------------
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+*.log
+
+# Django static & media
+staticfiles/
+media/
+
+# Environment variables (IMPORTANT)
+.env
+.env.*
+
+# ----------------------
+# Node / React / Vite
+# ----------------------
+node_modules/
+dist/
+build/
+.vite/
+
+# Frontend env files
+practise-frontend/food-ui/.env
+practise-frontend/food-ui/.env.*
+
+# ----------------------
+# IDE / Editor
+# ----------------------
+.vscode/
+.idea/
+
+# ----------------------
+# OS Files
+# ----------------------
+.DS_Store
+Thumbs.db
+
+# ----------------------
+# Cache / Test
+# ----------------------
+.pytest_cache/
+.mypy_cache/
+coverage/
+htmlcov/
+
+# ----------------------
+# Optional (logs, temp)
+# ----------------------
+*.tmp
+*.bak
